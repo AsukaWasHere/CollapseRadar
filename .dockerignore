@@ -1,0 +1,16 @@
+.venv/
+web/
+.git/
+tmp/
+tests/
+data/
+docs/
+scripts/
+.github/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.parquet
+*.egg-info/

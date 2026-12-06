@@ -1,0 +1,303 @@
+/* CollapseRadar Frosted Glass Stage, Specular Inner Cards, Frost Slider & Delta Pills */
+
+:root {
+  --frost: 0.35;
+  --cr-brightness: 1;
+  --cr-stage-bg: rgba(255, 255, 255, 0.34);
+  --cr-stage-border: rgba(255, 255, 255, 0.72);
+  --cr-stage-blur: blur(10px) saturate(145%);
+  --cr-stage-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    0 24px 56px -24px rgba(15, 23, 42, 0.20);
+  --el: rgba(255, 255, 255, 0.82);
+
+  --cr-card-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.58),
+    rgba(242, 248, 255, 0.66)
+  );
+  --cr-card-border: rgba(255, 255, 255, 0.85);
+  --cr-card-shadow:
+    inset 0 1px 1px var(--el),
+    0 12px 28px -16px rgba(15, 23, 42, 0.14);
+  --cr-spotlight: rgba(56, 189, 248, 0.14);
+  --cr-spotlight-rim: rgba(14, 165, 233, 0.26);
+}
+
+.dark,
+[data-theme="dark"] {
+  --cr-stage-bg: rgba(6, 12, 26, 0.28);
+  --cr-stage-border: rgba(150, 215, 255, 0.22);
+  --cr-stage-blur: blur(10px) saturate(140%);
+  --cr-stage-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    0 28px 64px -24px rgba(0, 0, 0, 0.72);
+  --el: rgba(255, 255, 255, 0.14);
+
+  --cr-card-bg: linear-gradient(
+    155deg,
+    rgba(14, 26, 52, 0.46),
+    rgba(8, 16, 34, 0.56)
+  );
+  --cr-card-border: rgba(150, 215, 255, 0.16);
+  --cr-card-shadow:
+    inset 0 1px 1px var(--el),
+    0 18px 36px -20px rgba(0, 0, 0, 0.68);
+  --cr-spotlight: rgba(125, 211, 252, 0.13);
+  --cr-spotlight-rim: rgba(125, 211, 252, 0.28);
+}
+
+.cr-root,
+.cr-ambient {
+  position: relative;
+  min-height: 100vh;
+  background: transparent;
+}
+
+.cr-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  filter: brightness(var(--cr-brightness, 1));
+  transition: filter 120ms ease-out;
+}
+
+.cr-brand-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.dark .cr-brand-badge,
+[data-theme="dark"] .cr-brand-badge {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* Insights Asymmetric & 4-Up Layout Grids */
+.cr-row-a {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.cr-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.cr-row-c {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .cr-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cr-row-a {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+
+  .cr-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cr-row-c {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cr-icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  border: 1px solid var(--cr-card-border);
+  background: rgba(125, 211, 252, 0.12);
+  box-shadow: inset 0 1px 1px var(--el);
+}
+
+/* Single outer frosted Glass Stage (inner .cr-card surfaces intentionally omit backdrop-filter) */
+.cr-stage {
+  position: relative;
+  border-radius: 28px;
+  border: 1px solid var(--cr-stage-border);
+  background: var(--cr-stage-bg);
+  box-shadow: var(--cr-stage-shadow);
+  backdrop-filter: var(--cr-stage-blur);
+  -webkit-backdrop-filter: var(--cr-stage-blur);
+  filter: brightness(var(--cr-brightness, 1));
+  transition: filter 120ms ease-out;
+}
+
+/* Specular inner cards driven by --mx/--my (aliased cleanly with --hx/--hy) */
+.cr-card,
+.cr-tap-box {
+  position: relative;
+  overflow: hidden;
+  background: var(--cr-card-bg);
+  border: 1px solid var(--cr-card-border);
+  box-shadow: var(--cr-card-shadow);
+  transform: perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    scale(var(--tap-scale, 1));
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 240ms ease;
+  will-change: transform;
+}
+
+.cr-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    280px circle at var(--mx, var(--hx, 50%)) var(--my, var(--hy, 50%)),
+    var(--cr-spotlight),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.cr-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    220px circle at var(--mx, var(--hx, 50%)) var(--my, var(--hy, 50%)),
+    var(--cr-spotlight-rim),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.cr-card[data-hover="true"]::before,
+.cr-card[data-hover="true"]::after {
+  opacity: 1;
+}
+
+/* Live Brightness Dial Slider */
+.cr-brightness-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 72px;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    #38bdf8 var(--p, 50%),
+    rgba(148, 163, 184, 0.28) var(--p, 50%)
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.cr-brightness-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+  transition: transform 150ms ease;
+}
+
+.cr-brightness-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.cr-brightness-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+}
+
+/* Mint / Coral Delta Pills */
+.cr-delta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 9999px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.cr-delta-pill.good {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.30);
+}
+
+.dark .cr-delta-pill.good {
+  color: #34d399;
+}
+
+.cr-delta-pill.bad {
+  color: #e11d48;
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(244, 63, 94, 0.32);
+}
+
+.dark .cr-delta-pill.bad {
+  color: #fb7185;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-card,
+  .cr-tap-box {
+    transform: none !important;
+    transition: border-color 200ms ease !important;
+  }
+
+  .cr-card::before,
+  .cr-card::after {
+    display: none !important;
+  }
+}
